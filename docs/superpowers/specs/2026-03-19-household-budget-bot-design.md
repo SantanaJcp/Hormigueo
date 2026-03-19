@@ -23,7 +23,7 @@ They want a Telegram bot to replace the WhatsApp group chat, providing:
 ## Budget Categories (from spreadsheet)
 
 ### Income
-- Claro, Nathaly, Maxime, Teleperformance (salaries + bonuses)
+- Claro, Maxime, Teleperformance, Aurora (employers — household income sources)
 
 ### Fixed Expenses — Vivienda
 - Alquiler (rent)
@@ -48,9 +48,6 @@ They want a Telegram bot to replace the WhatsApp group chat, providing:
 - Ofrendas
 - Fondo de ahorro
 - Vacaciones
-
-### Diezmos (auto-calculated)
-- Diezmo (10% of income — calculated automatically, not logged manually)
 
 ## Spending Entry Format
 
