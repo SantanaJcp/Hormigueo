@@ -66,3 +66,34 @@ async def test_summary_handler_resumen(mock_sheets):
     update.message.reply_text = AsyncMock()
     await handler.handle_resumen(update, MagicMock())
     update.message.reply_text.assert_called_once()
+
+@pytest.mark.asyncio
+async def test_alerts_handler_status(mock_sheets):
+    from bot.handlers.alerts import AlertsHandler
+    from bot.services.alerts import AlertEngine
+    mock_sheets.load_budgets.return_value = []
+    mock_sheets.get_spends_this_month.return_value = []
+    engine = AlertEngine()
+    handler = AlertsHandler(mock_sheets, engine)
+    update = MagicMock()
+    update.message.reply_text = AsyncMock()
+    await handler.handle_alert_status(update, MagicMock())
+    update.message.reply_text.assert_called_once()
+
+@pytest.mark.asyncio
+async def test_redistribution_handler(mock_sheets):
+    from bot.handlers.redistribution import RedistributionHandler
+    from unittest.mock import MagicMock
+    mock_budget = MagicMock()
+    mock_budget.category = "Supermercado"
+    mock_budget.monthly_limit = 5000
+    mock_budget.spent = 6000
+    mock_budget.is_over_budget.return_value = True
+    mock_sheets.load_budgets.return_value = [mock_budget]
+    mock_sheets.get_spends_this_month.return_value = []
+    handler = RedistributionHandler(mock_sheets)
+    update = MagicMock()
+    update.message.reply_text = AsyncMock()
+    await handler.handle_redistribute(update, MagicMock())
+    update.message.reply_text.assert_called_once()
+    assert "Sobre presupuesto" in update.message.reply_text.call_args[0][0]
