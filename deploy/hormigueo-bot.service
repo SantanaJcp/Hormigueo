@@ -1,0 +1,22 @@
+[Unit]
+Description=Household Budget Bot - Telegram spend tracker for Santana & Nathaly
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=pi
+Group=pi
+WorkingDirectory=/home/pi/hormigueo
+ExecStart=/usr/bin/python3 -m bot.main
+Restart=on-failure
+RestartSec=10
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=hormigueo-bot
+
+# Environment
+EnvironmentFile=/home/pi/hormigueo/.env
+
+[Install]
+WantedBy=multi-user.target
