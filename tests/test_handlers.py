@@ -31,3 +31,38 @@ async def test_spend_handler_success(mock_parser, mock_sheets):
     assert "1,500" in call_args
     assert "Supermercado" in call_args
     mock_sheets.append_spend.assert_called_once()
+
+@pytest.mark.asyncio
+async def test_budget_handler_presupuesto(mock_sheets):
+    from bot.handlers.budget import BudgetHandler
+    from unittest.mock import MagicMock
+    mock_budget = MagicMock()
+    mock_budget.category = "Supermercado"
+    mock_budget.monthly_limit = 5000
+    mock_sheets.load_budgets.return_value = [mock_budget]
+    mock_sheets.get_spends_this_month.return_value = []
+
+    handler = BudgetHandler(mock_sheets)
+    update = MagicMock()
+    update.message.reply_text = AsyncMock()
+    await handler.handle_presupuesto(update, MagicMock())
+    update.message.reply_text.assert_called_once()
+
+@pytest.mark.asyncio
+async def test_summary_handler_resumen(mock_sheets):
+    from bot.handlers.summary import SummaryHandler
+    from bot.services.alerts import AlertEngine
+    from unittest.mock import MagicMock
+    mock_budget = MagicMock()
+    mock_budget.category = "Supermercado"
+    mock_budget.monthly_limit = 5000
+    mock_budget.spent = 0
+    mock_budget.is_over_budget.return_value = False
+    mock_sheets.load_budgets.return_value = [mock_budget]
+    mock_sheets.get_spends_this_month.return_value = []
+    engine = AlertEngine()
+    handler = SummaryHandler(mock_sheets, engine)
+    update = MagicMock()
+    update.message.reply_text = AsyncMock()
+    await handler.handle_resumen(update, MagicMock())
+    update.message.reply_text.assert_called_once()
