@@ -45,10 +45,12 @@ They want a Telegram bot to replace the WhatsApp group chat, providing:
 - Otros
 
 ### Savings & Mandatory
-- Diezmo (10% of income)
 - Ofrendas
 - Fondo de ahorro
 - Vacaciones
+
+### Diezmos (auto-calculated)
+- Diezmo (10% of income — calculated automatically, not logged manually)
 
 ## Spending Entry Format
 
