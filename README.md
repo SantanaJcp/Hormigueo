@@ -1,6 +1,6 @@
 # Household Budget Bot
 
-Telegram bot for **Santana & Nathaly** to track daily spending against a Google Sheets budget. Runs 24/7 on a Raspberry Pi.
+Telegram bot for **Santana household** to track daily spending against a Google Sheets budget. Runs 24/7 on a Raspberry Pi.
 
 ## Features
 
