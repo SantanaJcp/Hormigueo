@@ -2,7 +2,7 @@
 
 ## Context
 
-Santana and Aurora currently track monthly household spending in a WhatsApp group chat, manually registering daily expenses. They have a detailed Excel budget spreadsheet (Presupuesto2026.xlsx) covering income, fixed expenses, savings, debts, and tithes/offerings across multiple categories.
+Santana and Nathaly currently track monthly household spending in a WhatsApp group chat, manually registering daily expenses. They have a detailed Excel budget spreadsheet (Presupuesto2026.xlsx) covering income, fixed expenses, savings, debts, and tithes/offerings across multiple categories.
 
 They want a Telegram bot to replace the WhatsApp group chat, providing:
 - Natural language spend logging
@@ -23,7 +23,7 @@ They want a Telegram bot to replace the WhatsApp group chat, providing:
 ## Budget Categories (from spreadsheet)
 
 ### Income
-- Claro, Aurora, Maxime, Teleperformance (salaries + bonuses)
+- Claro, Nathaly, Maxime, Teleperformance (salaries + bonuses)
 
 ### Fixed Expenses — Vivienda
 - Alquiler (rent)
@@ -105,7 +105,7 @@ Optional dashboard. Bot updates monthly totals per category here.
 
 ## Weekly Summary (Monday ~8:00 AM)
 
-Sent every Monday morning to both Santana and Aurora.
+Sent every Monday morning to both Santana and Nathaly.
 
 Content:
 1. **Week in review** — total spent this week vs last week
@@ -149,7 +149,7 @@ Flow:
 
 ### Users
 - Santana (Telegram ID: to be configured)
-- Aurora (Telegram ID: to be configured)
+- Nathaly (Telegram ID: to be configured)
 
 ### Schedule
 - Weekly summary: Every Monday at 08:00 AM (local Dominican time, AST = UTC-4)
@@ -166,7 +166,7 @@ Flow:
 
 - Bot token stored in environment variable, not in code
 - Google Sheets credentials stored in config file with restricted permissions
-- Telegram user ID whitelisting (only Santana + Aurora can interact)
+- Telegram user ID whitelisting (only Santana + Nathaly can interact)
 
 ## Project Structure
 
