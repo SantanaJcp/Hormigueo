@@ -36,6 +36,9 @@ class Budget:
     spent: float = 0.0
     alert_threshold: float = 0.70
     alerted_thresholds: set[float] = field(default_factory=set)
+    alert_thresholds: list[float] = field(
+        default_factory=lambda: [0.70, 0.90, 1.00]
+    )
 
     @property
     def spent_ratio(self) -> float:
