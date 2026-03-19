@@ -58,6 +58,7 @@ class SheetsService:
                         category=category,
                         monthly_limit=limit,
                         alert_threshold=threshold,
+                        alert_thresholds=[threshold],
                     ))
             self._budget_cache = budgets
             self._cache_timestamp = now
@@ -113,7 +114,7 @@ class SheetsService:
                 except ValueError:
                     continue
                 if dt.year == now.year and dt.month == now.month:
-                    if person is None or str(row.get("Persona", "")) == person:
+                    if person is None or person in str(row.get("Persona", "")):
                         spends.append(Spend(
                             amount=float(row.get("Monto", 0)),
                             category=str(row.get("Categoría", "")),

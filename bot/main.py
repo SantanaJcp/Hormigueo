@@ -76,6 +76,11 @@ class BudgetBot:
 
         text = update.message.text.strip().lower()
 
+        # Handle pending spend (unknown category clarification) before routing
+        if context.user_data.get("pending_spend"):
+            await self.spend_handler.handle(update, context)
+            return
+
         # Command handlers
         if text.startswith("/gasto"):
             await self.spend_handler.handle(update, context)
@@ -97,8 +102,6 @@ class BudgetBot:
             await self.redist_handler.handle_redistribute(update, context)
         elif text.lower().startswith("mover"):
             await self.redist_handler.handle_move(update, update.message.text, app=self.app)
-        elif text.startswith("qué he gastado en") or text.startswith("que he gastado en"):
-            await self.budget_handler.handle_query(update, update.message.text)
         elif "ayuda" in text or text in ("help", "/help", "/start"):
             await self.spend_handler.handle(update, context)
         else:
@@ -200,7 +203,9 @@ class BudgetBot:
         all_alerts = []
         for b in budgets:
             burn_alerts = self.alert_engine.check_burn_rate(b, now.day, days_in_month)
+            overspend_alerts = self.alert_engine.predict_overspend(b, now.day, days_in_month)
             all_alerts.extend(burn_alerts)
+            all_alerts.extend(overspend_alerts)
 
         for chat_id in ALLOWED_USER_IDS:
             if all_alerts:
@@ -218,7 +223,7 @@ class BudgetBot:
 
         # Schedule jobs
         self.scheduler.add_daily_burn_check(self._daily_burn_check, app)
-        # Weekly summary scheduled once we have chat IDs from first interaction
+        self.scheduler.add_weekly_summary(self._send_weekly_summary, ALLOWED_USER_IDS, app)
         self.scheduler.start()
 
         logger.info("Bot starting...")
